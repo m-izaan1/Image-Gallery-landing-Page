@@ -1,0 +1,464 @@
+*{
+	padding: 0;
+	margin: 0;
+}
+
+body{
+	min-height: 100vh;
+	font-family: sans-serif;
+	background-repeat: no repeat;
+	background-position: center;
+	background-size: cover;
+}
+
+nav{
+	border: groove;
+	border-color: ghostwhite;
+	background-color: #2c3f47;
+	backdrop-filter: blur();
+}
+
+nav a{
+	height: 100%;
+	text-decoration: none;
+	padding: 0 30px;
+	color: whitesmoke;
+	display: flex;
+	align-items: center;
+}
+nav ul {
+	width: 100%;
+	list-style: none;
+	align-items: center;
+	display: flex;
+	justify-content: flex-end;
+}
+
+nav li{
+	height: 50px;
+}
+
+nav a:hover{
+	background-color: lightgray;
+}
+
+nav li:first-child{
+	margin-right: auto;
+}
+
+
+.sidebar {
+	position: fixed;
+	top: 0;
+	right: 0;
+	height: 100vh;
+	width: 250px;
+	z-index: 999;
+	background-color: rgba(34, 34, 97, 0.386);
+	backdrop-filter: blur(10px);
+	box-shadow: -10px 0px 10px rgba(0, 0, 0, 0.1);
+	display: none;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: flex-start;
+}
+
+.sidebar li{
+	width: 100%;
+}
+
+
+sidebar a{
+	width: 100%;
+}
+
+.sidebar {
+  position: fixed; /* already fixed, but ensure it remains */
+  top: 0;
+  right: 0;
+  z-index: 100051 !important; /* higher than most UI layers (lightbox used 9999 earlier) */
+  transform: translateX(6px);
+  transition: transform 220ms ease, opacity 220ms ease;
+  opacity: 1;
+}
+
+/* slide-in visual when opening (optional subtle shift) */
+.sidebar.open {
+  transform: translateX(0);
+}
+
+/* Make sure the sidebar children are above overlay if needed */
+.sidebar * {
+  z-index: inherit;
+}
+
+/* Lock body scrolling while sidebar open */
+body.sidebar-open {
+  overflow: hidden;
+}
+
+#menu-el {
+	display: none;
+}
+
+@media(max-width: 800px) {
+	.hideOnMobile{
+		display: none;
+	}
+	#menu-el{
+		display: block;
+	}
+}
+
+@media(max-width: 400px) {
+	.sidebar{
+		width: 100%;
+	}
+}
+
+.Folder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 35vh;
+}
+
+/* wrapper around svg + tooltip */
+.folder-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20vh;
+  height: 20vh;
+
+  border: 10px groove #669BBC;
+  border-radius: 25%;
+  background-color: #78000075;
+  box-shadow: 5px 5px 15px rgba(0, 101, 126, 0.5);
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.folder-button:hover {
+  transform: translateY(-15px);
+}
+
+/* svg should just scale inside */
+#folder-size {
+  width: 60%;
+  height: 60%;
+}
+
+/* tooltip */
+.popup-text {
+  position: absolute;
+  top: 100%;             /* right under the button */
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background-color: azure;
+  color: #432818;
+  font-size: medium;
+  padding: 0.5em 1em;
+  border-radius: 5px;
+  box-shadow: 5px 5px 10px rgba(0,0,0,0.1);
+  opacity: 0;
+  pointer-events: none;  /* prevent hover glitch */
+  transition: opacity 0.3s, transform 0.3s;
+  white-space: nowrap;
+}
+
+.folder-button:hover .popup-text {
+  opacity: 1;
+  transform: translateX(-50%) translateY(20px);
+}
+
+#gallery {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 24px;
+  padding: 12px;
+}
+
+.thumb {
+  width: 120px;
+  text-align: center;
+  font-size: 12px;
+  color: #ddd;
+}
+
+.thumb img {
+  width: 100%;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+.thumb-label { margin-top: 6px; color: #fff; word-break: break-word; }
+
+
+/* === mgallery styles (scoped) === */
+:root {
+  --mg-gap: 12px;
+  --mg-transition: 260ms ease;
+  --mg-overlay-bg: rgba(10,10,12,0.86);
+  --mg-shadow: 0 8px 20px rgba(0,0,0,0.45);
+}
+
+.mg-gallery-wrapper {
+  padding: 18px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.mg-gallery-grid {
+  display: grid;
+  gap: var(--mg-gap);
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+/* each item */
+.mg-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #111;
+  box-shadow: var(--mg-shadow);
+  transform: translateZ(0);
+}
+
+.mg-item img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform var(--mg-transition), filter var(--mg-transition);
+  will-change: transform, filter;
+}
+
+/* hover: scale + subtle brightness */
+.mg-item:hover img,
+.mg-item:focus-within img {
+  transform: scale(1.06);
+  filter: brightness(1.03);
+}
+
+/* caption overlay */
+.mg-item figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10px 12px;
+  transform: translateY(100%);
+  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.55) 60%, rgba(0,0,0,0.75) 100%);
+  color: #fff;
+  font-size: 14px;
+  transition: transform var(--mg-transition);
+  pointer-events: none;
+}
+
+/* move caption up on hover */
+.mg-item:hover figcaption,
+.mg-item:focus-within figcaption {
+  transform: translateY(0);
+}
+
+/* responsive taller images on larger screens */
+@media (min-width: 900px) {
+  .mg-item img { height: 240px; }
+}
+@media (min-width: 1200px) {
+  .mg-item img { height: 280px; }
+}
+
+/* Lightbox / fullscreen */
+.mg-lightbox {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms ease;
+  z-index: 9999;
+}
+
+.mg-lightbox[aria-hidden="false"] {
+  background: var(--mg-overlay-bg);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* stage (center) */
+.mg-lb-stage {
+  max-width: calc(100% - 120px);
+  max-height: calc(100% - 120px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  outline: none;
+}
+
+/* image animation */
+.mg-lb-image {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: var(--mg-shadow);
+  transform-origin: center center;
+  transition: transform 320ms ease, opacity 200ms ease;
+  opacity: 0;
+}
+
+/* caption below image inside lightbox */
+.mg-lb-caption {
+  color: #eee;
+  font-size: 15px;
+  margin-top: 10px;
+  text-align: center;
+  max-width: 90%;
+  line-height: 1.3;
+}
+
+/* prev/next/close buttons */
+.mg-lb-close,
+.mg-lb-prev,
+.mg-lb-next {
+  position: fixed;
+  border: none;
+  background: rgba(0,0,0,0.45);
+  color: #fff;
+  font-size: 26px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease;
+  z-index: 10001;
+}
+
+.mg-lb-close { top: 18px; right: 18px; }
+.mg-lb-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+.mg-lb-next { right: 18px; top: 50%; transform: translateY(-50%); }
+
+.mg-lb-close:hover,
+.mg-lb-prev:hover,
+.mg-lb-next:hover { transform: translateY(-50%) scale(1.05); background: rgba(0,0,0,0.6); }
+
+/* Small screens: smaller controls */
+@media (max-width: 640px) {
+  .mg-lb-prev, .mg-lb-next { font-size: 18px; padding: 8px 10px; left: 8px; right: 8px; }
+  .mg-lb-close { font-size: 22px; padding: 8px 10px; right: 10px; top: 8px; }
+  .mg-lb-stage { max-width: calc(100% - 40px); max-height: calc(100% - 120px); }
+}
+
+/* image visible state */
+.mg-lb-image.mg-visible {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+/* enter/exit animations for sliding */
+.mg-lb-image.mg-enter-from-left { transform: translateX(-8%) scale(0.98); opacity: 0; }
+.mg-lb-image.mg-enter-from-right { transform: translateX(8%) scale(0.98); opacity: 0; }
+
+/* accessibility focus */
+.mg-lb-close:focus, .mg-lb-prev:focus, .mg-lb-next:focus { outline: 2px solid rgba(255,255,255,0.18); outline-offset: 3px; }
+
+/* small tweaks so page behind doesn't scroll when lightbox open */
+html.mg-lb-open { overflow: hidden; touch-action: none; }
+
+/* Hide caption when the viewing stage is in fullscreen */
+.mg-lb-stage:fullscreen .mg-lb-caption,
+.mg-lb-stage:-webkit-full-screen .mg-lb-caption {
+  display: none !important;
+}
+
+/* While an image is loading keep the lightbox image area neutral (helps avoid small-black-preview) */
+.mg-lb-image {
+  background-color: transparent;
+  display: block;
+}
+
+/* ensure caption doesn't float alone while loading (JS sets opacity) */
+.mg-lb-caption {
+  transition: opacity 160ms ease;
+  opacity: 1;
+}
+
+/* ---- loader spinner and fullscreen caption hide ---- */
+/* spinner container (flex center) */
+.mg-lb-spinner {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 10002;
+}
+
+/* spinner circle */
+.mg-lb-spinner-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 6px solid rgba(255,255,255,0.12);
+  border-top-color: rgba(255,255,255,0.9);
+  animation: mgspin 1s linear infinite;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+}
+
+@keyframes mgspin {
+  to { transform: rotate(360deg); }
+}
+
+/* hide caption when stage is fullscreen */
+.mg-lb-stage:fullscreen .mg-lb-caption,
+.mg-lb-stage:-webkit-full-screen .mg-lb-caption {
+  display: none !important;
+}
+
+/* ensure caption opacity transitions are smooth */
+.mg-lb-caption { transition: opacity 140ms ease; }
+
+/* ensure the visible image area has neutral bg while loading */
+.mg-lb-image { background-color: transparent; display: block; max-width: 100%; max-height: 100%; }
+
+/* ---------- fixes for fullscreen scaling & caption behavior ---------- */
+/* ensure lightbox images always scale to fit the viewport */
+.mg-lb-stage { display:flex; align-items:center; justify-content:center; }
+.mg-lb-image {
+  object-fit: contain;            /* important: scale image without cropping */
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - 160px);
+  max-height: calc(100vh - 160px);
+}
+
+/* when lightbox container is fullscreen, allow image to use full viewport */
+.mg-lightbox:fullscreen .mg-lb-image,
+.mg-lb-stage:fullscreen .mg-lb-image,
+.mg-lightbox:-webkit-full-screen .mg-lb-image,
+.mg-lb-stage:-webkit-full-screen .mg-lb-image {
+  max-width: 100vw;
+  max-height: 100vh;
+  border-radius: 0; /* optionally remove radius in fullscreen for edge-to-edge */
+}
+
+/* hide caption visually in fullscreen (kept as backup to JS) */
+.mg-lb-stage:fullscreen .mg-lb-caption,
+.mg-lb-stage:-webkit-full-screen .mg-lb-caption,
+.mg-lightbox:fullscreen .mg-lb-caption,
+.mg-lightbox:-webkit-full-screen .mg-lb-caption {
+  display: none !important;
+}
